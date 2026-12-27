@@ -267,6 +267,19 @@ CREATE TABLE IF NOT EXISTS aceptacion_terminos (
     creado_en TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- 22ª tabla (Sprint 7): historial de transiciones de estado.
+CREATE TABLE IF NOT EXISTS historial_estado (
+    id BIGSERIAL PRIMARY KEY,
+    usuario_id BIGINT REFERENCES usuario(id),
+    entidad VARCHAR(60) NOT NULL,
+    registro_id VARCHAR(80) NOT NULL,
+    estado_anterior VARCHAR(30),
+    estado_nuevo VARCHAR(30) NOT NULL,
+    motivo VARCHAR(500),
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT ck_historial_estado_nuevo CHECK (length(estado_nuevo) > 0)
+);
+
 -- =============================================================================
 -- INDICES sobre claves foraneas y campos de consulta frecuente
 -- =============================================================================
@@ -294,6 +307,7 @@ CREATE INDEX IF NOT EXISTS idx_auditoria_creado ON auditoria_sistema(creado_en);
 CREATE INDEX IF NOT EXISTS idx_notificacion_usuario ON notificacion(usuario_id);
 CREATE INDEX IF NOT EXISTS idx_aceptacion_usuario ON aceptacion_terminos(usuario_id);
 CREATE INDEX IF NOT EXISTS idx_aceptacion_termino ON aceptacion_terminos(termino_id);
+CREATE INDEX IF NOT EXISTS idx_historial_registro ON historial_estado(entidad, registro_id);
 
 -- La bitacora es inmutable para el usuario de aplicacion (Regla "Auditoria").
 -- REVOKE UPDATE, DELETE ON auditoria_sistema FROM <usuario_aplicacion>;

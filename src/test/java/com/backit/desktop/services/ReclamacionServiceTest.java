@@ -40,6 +40,7 @@ class ReclamacionServiceTest {
     private final AutorizacionService autorizacion = mock(AutorizacionService.class);
     private final SesionActual sesion = mock(SesionActual.class);
     private final AuditoriaService auditoria = mock(AuditoriaService.class);
+    private final HistorialEstadoService historial = mock(HistorialEstadoService.class);
 
     private ReclamacionService service;
     private Usuario actor;
@@ -49,7 +50,7 @@ class ReclamacionServiceTest {
     @BeforeEach
     void setUp() {
         service = new ReclamacionService(reclamaciones, evidencias, coincidencias, objetos, usuarios,
-                almacenamiento, notificaciones, autorizacion, sesion, auditoria);
+                almacenamiento, notificaciones, autorizacion, sesion, auditoria, historial);
 
         Institucion sede = new Institucion();
         sede.setId(3L);

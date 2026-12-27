@@ -40,6 +40,7 @@ class ObjetoEncontradoServiceTest {
     private final AutorizacionService autorizacion = mock(AutorizacionService.class);
     private final SesionActual sesion = mock(SesionActual.class);
     private final AuditoriaService auditoria = mock(AuditoriaService.class);
+    private final HistorialEstadoService historial = mock(HistorialEstadoService.class);
 
     private ObjetoEncontradoService service;
     private Institucion institucion;
@@ -48,7 +49,7 @@ class ObjetoEncontradoServiceTest {
     @BeforeEach
     void setUp() {
         service = new ObjetoEncontradoService(objetos, categorias, ubicaciones, instituciones,
-                almacenamiento, qr, motor, autorizacion, sesion, auditoria);
+                almacenamiento, qr, motor, autorizacion, sesion, auditoria, historial);
         institucion = new Institucion();
         institucion.setId(3L);
         actor = new Usuario();

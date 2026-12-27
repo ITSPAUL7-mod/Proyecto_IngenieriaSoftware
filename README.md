@@ -1,7 +1,7 @@
 # BackIt — aplicativo de escritorio
 
 Sistema institucional de objetos perdidos (JavaFX + Spring Boot + PostgreSQL).
-Estado: Sprints 0 a 5 implementados sobre la base de Sprints 0-2 existente.
+Estado: Sprints 0 a 7 implementados sobre la base de Sprints 0-2 existente.
 
 ## Requisitos
 
@@ -51,7 +51,7 @@ otorgue al usuario de aplicación solo `SELECT/INSERT` en las tablas operativas
 
 ```powershell
 mvn javafx:run        # app real (AppLauncher)
-mvn test              # 44 pruebas unitarias
+mvn test              # 62 pruebas unitarias
 mvn package           # genera target/BackIt.jar
 java -jar target\BackIt.jar
 ```
@@ -83,9 +83,9 @@ registro, puede reintentar desde la tabla sin registrar el objeto otra vez.
 | 4 | Reportes de pérdida con búsqueda por texto, categoría, rango de fechas y estado |
 | 5 | Motor de coincidencias multicriterio (categoria/descripción/ubicación/fecha/señas) con pesos configurables, sugerencias, notificaciones internas, desglose en pantalla y botón «Recalcular» |
 | 6 | Reclamaciones desde una coincidencia, evidencias privadas con SHA-256, aprobación/rechazo, cambio de estado del objeto y notificaciones |
+| 7 | Entrega física verificada por QR, historial de estados (22ª tabla), auditoría en pantalla, persistencia de errores y valoración del servicio |
 
-Nota: la entrega física verificada, el historial de estados y la pantalla de
-auditoría (Sprint 7) siguen como maquetas. Si las coincidencias salen vacías,
+Nota: si las coincidencias salen vacías,
 use el botón «Recalcular coincidencias» o ajuste `BACKIT_MATCHING_UMBRAL` (por
 defecto 70): el umbral exige que categoría, ubicación, fecha y descripción sean
 bastante similares entre el hallazgo y el reporte.

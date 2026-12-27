@@ -13,10 +13,11 @@ final class Alertas {
     }
 
     static void error(Exception e) {
+        RegistroErrores.registrar(e, "UI");
         if (e instanceof BackItException) {
             mostrar(Alert.AlertType.WARNING, "No se pudo completar la acción", e.getMessage());
         } else {
-            e.printStackTrace(); // TODO Sprint 7: persistir en error_sistema
+            e.printStackTrace();
             Throwable causa = e;
             while (causa.getCause() != null) {
                 causa = causa.getCause();

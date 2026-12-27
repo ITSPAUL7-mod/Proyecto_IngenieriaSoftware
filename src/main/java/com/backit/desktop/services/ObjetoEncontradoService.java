@@ -47,12 +47,14 @@ public class ObjetoEncontradoService {
     private final AutorizacionService autorizacion;
     private final SesionActual sesion;
     private final AuditoriaService auditoria;
+    private final HistorialEstadoService historial;
 
     public ObjetoEncontradoService(ObjetoEncontradoRepository objetos, CategoriaObjetoRepository categorias,
                                    UbicacionRepository ubicaciones, InstitucionRepository instituciones,
                                    AlmacenamientoService almacenamiento, QrService qr,
                                    MotorCoincidenciasService motor, AutorizacionService autorizacion,
-                                   SesionActual sesion, AuditoriaService auditoria) {
+                                   SesionActual sesion, AuditoriaService auditoria,
+                                   HistorialEstadoService historial) {
         this.objetos = objetos;
         this.categorias = categorias;
         this.ubicaciones = ubicaciones;
@@ -63,6 +65,7 @@ public class ObjetoEncontradoService {
         this.autorizacion = autorizacion;
         this.sesion = sesion;
         this.auditoria = auditoria;
+        this.historial = historial;
     }
 
     @Transactional
@@ -120,6 +123,8 @@ public class ObjetoEncontradoService {
         auditoria.registrar(actor, "OBJETO_REGISTRAR", "objeto_encontrado", objeto.getId(),
                 Map.of("titulo", titulo, "categoria", categoria.getNombre(),
                         "codigoQr", objeto.getCodigoQr().toString(), "institucionId", institucion.getId()));
+        historial.registrar("objeto_encontrado", objeto.getId(), null, "REGISTRADO",
+                "Hallazgo registrado por " + actor.getNombre() + " " + actor.getApellido());
 
         // Sprint 5: cada hallazgo se compara con los reportes activos.
         motor.evaluarNuevoObjeto(objeto);

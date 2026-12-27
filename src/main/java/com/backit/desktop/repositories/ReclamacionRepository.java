@@ -10,6 +10,8 @@ public interface ReclamacionRepository extends JpaRepository<Reclamacion, Long> 
 
     Optional<Reclamacion> findByCoincidenciaId(Long coincidenciaId);
 
+    Optional<Reclamacion> findByCoincidenciaObjetoEncontradoId(Long objetoId);
+
     List<Reclamacion> findByUsuarioSolicitanteIdOrderByFechaSolicitudDesc(Long usuarioId);
 
     List<Reclamacion> findByCoincidenciaObjetoEncontradoInstitucionIdOrderByFechaSolicitudDesc(Long institucionId);

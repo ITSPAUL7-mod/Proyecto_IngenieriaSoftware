@@ -46,6 +46,7 @@ public class ReclamacionService {
     private final AutorizacionService autorizacion;
     private final SesionActual sesion;
     private final AuditoriaService auditoria;
+    private final HistorialEstadoService historial;
 
     public ReclamacionService(ReclamacionRepository reclamaciones,
                               EvidenciaDevolucionRepository evidencias,
@@ -56,7 +57,8 @@ public class ReclamacionService {
                               NotificacionService notificaciones,
                               AutorizacionService autorizacion,
                               SesionActual sesion,
-                              AuditoriaService auditoria) {
+                              AuditoriaService auditoria,
+                              HistorialEstadoService historial) {
         this.reclamaciones = reclamaciones;
         this.evidencias = evidencias;
         this.coincidencias = coincidencias;
@@ -67,6 +69,7 @@ public class ReclamacionService {
         this.autorizacion = autorizacion;
         this.sesion = sesion;
         this.auditoria = auditoria;
+        this.historial = historial;
     }
 
     /** El dueno del reporte inicia la reclamacion; admite una primera evidencia opcional. */
@@ -147,8 +150,11 @@ public class ReclamacionService {
         reclamaciones.save(r);
 
         ObjetoEncontrado objeto = r.getCoincidencia().getObjetoEncontrado();
+        String anterior = objeto.getEstado();
         objeto.setEstado("RECLAMADO");
         objetos.save(objeto);
+        historial.registrar("objeto_encontrado", objeto.getId(), anterior, "RECLAMADO",
+                "Reclamación #" + r.getId() + " aprobada por " + actor.getNombre() + " " + actor.getApellido());
 
         auditoria.registrar(actor, "RECLAMACION_APROBADA", "reclamacion", r.getId(),
                 Map.of("objetoId", objeto.getId()));
